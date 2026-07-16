@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <title>Notion Dashboard</title>
+    <meta name="description" content="Clock, calendar, Saint-Germain-en-Laye weather and Pomodoro in a single Notion widget." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="dashboard" aria-label="Personal dashboard">
+      <div class="left-column">
+      <section class="panel clock-panel" aria-label="Current time">
+        <time class="clock" id="clock">--:--</time>
+        <p class="timezone" id="timezone">Paris · —</p>
+      </section>
+
+      <section class="panel calendar-panel" aria-label="Calendar">
+        <header class="date-summary">
+          <p class="weekday-name" id="weekdayName">—</p>
+          <p class="month-name" id="monthName">—</p>
+          <p class="year" id="year">—</p>
+          <div class="calendar-toolbar">
+            <button class="nav-button" id="previousMonth" type="button" aria-label="Previous month">←</button>
+            <button class="today-button" id="todayButton" type="button">Today</button>
+            <button class="nav-button" id="nextMonth" type="button" aria-label="Next month">→</button>
+          </div>
+        </header>
+
+        <div class="calendar" aria-label="Monthly view">
+          <div class="weekdays" aria-hidden="true">
+            <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+          </div>
+          <div class="days" id="days" role="grid" aria-label="Days of the month"></div>
+        </div>
+      </section>
+      </div>
+
+      <div class="right-column">
+      <section class="panel weather-panel" aria-label="Weather in Saint-Germain-en-Laye">
+        <div class="current-weather">
+          <button class="current-main" id="refreshButton" type="button" aria-label="Refresh weather">
+            <div class="weather-icon weather-icon-large" id="currentIcon" data-weather="cloudy" aria-hidden="true">
+              <span class="icon-part icon-sun"></span><span class="icon-part icon-moon"></span>
+              <span class="icon-part icon-cloud"></span>
+              <span class="icon-part icon-rain icon-rain-one"></span><span class="icon-part icon-rain icon-rain-two"></span><span class="icon-part icon-rain icon-rain-three"></span>
+              <span class="icon-part icon-snow icon-snow-one"></span><span class="icon-part icon-snow icon-snow-two"></span><span class="icon-part icon-snow icon-snow-three"></span>
+              <span class="icon-part icon-lightning"></span>
+              <span class="icon-part icon-fog icon-fog-one"></span><span class="icon-part icon-fog icon-fog-two"></span>
+            </div>
+            <span class="temperature" id="temperature">--°</span>
+          </button>
+          <div class="current-copy">
+            <p class="condition" id="condition">Loading</p>
+            <h1 class="location">Saint-Germain-en-Laye</h1>
+            <p class="details" id="details">Feels like --° · Humidity --%</p>
+          </div>
+        </div>
+        <div class="forecast" id="forecast" aria-label="Hourly forecast"></div>
+      </section>
+
+      <section class="panel pomodoro-panel" aria-label="Pomodoro timer">
+        <div class="dial">
+          <div class="tick-ring" id="tickRing" role="progressbar" aria-label="Session progress" aria-valuemin="0" aria-valuemax="1500" aria-valuenow="0"></div>
+          <div class="dial-center">
+            <p class="focus-title">Focus session</p>
+            <button class="timer-toggle" id="timerToggle" type="button" aria-label="Start timer">
+              <time class="timer" id="timer" datetime="PT25M" aria-live="off">25:00</time>
+            </button>
+            <button class="timer-action" id="timerAction" type="button">Start</button>
+          </div>
+        </div>
+        <div class="timer-controls" aria-label="Timer controls">
+          <button class="timer-control" id="pauseButton" type="button" disabled>Pause</button>
+          <button class="timer-control" id="resetButton" type="button">Reset</button>
+        </div>
+      </section>
+      </div>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
