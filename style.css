@@ -22,7 +22,7 @@ button { color: inherit; font: inherit; -webkit-tap-highlight-color: transparent
   grid-template-columns: repeat(6, minmax(0, 1fr));
   grid-template-rows: var(--tile-size, auto);
   gap: var(--layout-gap);
-  width: var(--dashboard-width, min(100%, 1180px));
+  width: var(--dashboard-width, 100%);
   margin: 0;
   padding: 0;
 }
@@ -215,20 +215,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .timer-action { margin-top: 6px; font-size: .5rem; }
   .timer-controls { position: absolute; right: 20px; bottom: clamp(11px, 1.2vw, 15px); left: 20px; width: auto; margin-top: 0; }
   .timer-control { padding: 3px 0; font-size: .5rem; letter-spacing: .05em; }
-}
-@media (min-width: 821px) and (max-height: 200px) {
-  .weather-panel { padding: 4px 22px 4px 8px; }
-  .current-weather { min-height: 38px; transform: none; }
-  .weather-icon-large { margin: 0 4px; transform: scale(.85); }
-  .temperature { font-size: clamp(1.65rem, calc(var(--tile-size) * .27), 2.2rem); }
-  .condition { font-size: .68rem; }
-  .location { font-size: .56rem; }
-  .details { display: none; }
-  .forecast { margin-top: 0; transform: none; }
-  .forecast-time, .forecast-temperature { font-size: .5rem; }
-  .forecast-time { margin-bottom: 0; }
-  .forecast-temperature { margin-top: 0; }
-  .forecast .weather-icon { margin: -6px 0; transform: scale(.68); }
 }
 @media (max-width: 820px) {
   .dashboard { width: min(100%, 620px); grid-template-columns: 1fr; grid-template-rows: auto; max-width: 620px; }

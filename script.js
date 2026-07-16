@@ -106,12 +106,9 @@
     const availableWidth = document.documentElement.clientWidth
       - Number.parseFloat(bodyStyles.paddingLeft)
       - Number.parseFloat(bodyStyles.paddingRight);
-    const availableHeight = window.innerHeight
-      - Number.parseFloat(bodyStyles.paddingTop)
-      - Number.parseFloat(bodyStyles.paddingBottom);
     const gap = Number.parseFloat(styles.columnGap);
-    const widthLimitedTile = (Math.min(availableWidth, 1180) - (gap * 5)) / 6;
-    const tileSize = Math.min(widthLimitedTile, availableHeight);
+    const widthLimitedTile = (availableWidth - (gap * 5)) / 6;
+    const tileSize = widthLimitedTile;
     const nextValue = `${Math.max(0, tileSize).toFixed(2)}px`;
     const nextWidth = `${Math.max(0, (tileSize * 6) + (gap * 5)).toFixed(2)}px`;
 
